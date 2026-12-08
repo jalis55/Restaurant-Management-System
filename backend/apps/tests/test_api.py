@@ -955,12 +955,27 @@ class ReportsAPITests(BaseAPITestCase):
 class MenuSeedCommandTests(TestCase):
     def test_seed_menu_command_is_idempotent(self):
         call_command("seed_menu")
-        self.assertEqual(Category.objects.count(), 5)
-        self.assertEqual(MenuItem.objects.count(), 15)
+        self.assertEqual(Category.objects.count(), 6)
+        self.assertEqual(MenuItem.objects.count(), 18)
 
         featured_items = MenuItem.objects.filter(is_featured=True).count()
         self.assertGreater(featured_items, 0)
 
         call_command("seed_menu")
-        self.assertEqual(Category.objects.count(), 5)
-        self.assertEqual(MenuItem.objects.count(), 15)
+        self.assertEqual(Category.objects.count(), 6)
+        self.assertEqual(MenuItem.objects.count(), 18)
+
+    def test_preserve_existing_keeps_menu_edits(self):
+        call_command("seed_menu")
+        fries = MenuItem.objects.get(name="Herb Fries", category__name="Sides")
+        fries.price = Decimal("5.50")
+        fries.save(update_fields=["price"])
+
+        call_command("seed_menu", "--preserve-existing")
+
+        fries.refresh_from_db()
+        self.assertEqual(fries.price, Decimal("5.50"))
+        self.assertEqual(
+            MenuItem.objects.get(name="Iced Coffee").service_station,
+            MenuServiceStation.COUNTER,
+        )

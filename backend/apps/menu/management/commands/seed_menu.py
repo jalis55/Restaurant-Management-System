@@ -1,8 +1,9 @@
 from decimal import Decimal
 
 from django.core.management.base import BaseCommand
+from django.db import transaction
 
-from apps.menu.models import Category, MenuItem
+from apps.menu.models import Category, MenuItem, MenuServiceStation
 
 
 SEED_MENU = [
@@ -166,13 +167,50 @@ SEED_MENU = [
             },
         ],
     },
+    {
+        "name": "Sides",
+        "description": "Vegetables, grains, and potatoes to serve alongside mains.",
+        "display_order": 6,
+        "items": [
+            {
+                "name": "Herb Fries",
+                "description": "Crisp fries tossed with rosemary and sea salt.",
+                "price": Decimal("4.50"),
+                "preparation_time": 8,
+                "display_order": 1,
+            },
+            {
+                "name": "Garlic Green Beans",
+                "description": "Sautéed green beans with garlic and lemon.",
+                "price": Decimal("5.25"),
+                "preparation_time": 7,
+                "display_order": 2,
+            },
+            {
+                "name": "Pilaf Rice",
+                "description": "Fluffy long-grain rice cooked with herbs and stock.",
+                "price": Decimal("4.25"),
+                "preparation_time": 6,
+                "display_order": 3,
+            },
+        ],
+    },
 ]
 
 
 class Command(BaseCommand):
-    help = "Create or update demo menu categories and menu items for local development."
+    help = "Create or update starter menu categories and items."
 
+    def add_arguments(self, parser):
+        parser.add_argument(
+            "--preserve-existing",
+            action="store_true",
+            help="Add missing categories and items without changing existing records.",
+        )
+
+    @transaction.atomic
     def handle(self, *args, **options):
+        preserve_existing = options["preserve_existing"]
         created_categories = 0
         updated_categories = 0
         created_items = 0
@@ -192,7 +230,7 @@ class Command(BaseCommand):
 
             if category_created:
                 created_categories += 1
-            else:
+            elif not preserve_existing:
                 category_changed = False
                 for field, value in category_defaults.items():
                     if getattr(category, field) != value:
@@ -207,6 +245,10 @@ class Command(BaseCommand):
                     "description": item_data["description"],
                     "price": item_data["price"],
                     "image": item_data.get("image", ""),
+                    "service_station": (
+                        MenuServiceStation.COUNTER if category_data["name"] == "Beverages"
+                        else MenuServiceStation.KITCHEN
+                    ),
                     "is_available": item_data.get("is_available", True),
                     "is_featured": item_data.get("is_featured", False),
                     "preparation_time": item_data.get("preparation_time", 15),
@@ -221,6 +263,9 @@ class Command(BaseCommand):
 
                 if item_created:
                     created_items += 1
+                    continue
+
+                if preserve_existing:
                     continue
 
                 item_changed = False
