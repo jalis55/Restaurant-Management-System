@@ -305,6 +305,48 @@ class AuthAPITests(BaseAPITestCase):
         self.assertEqual(promote_response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertIn("role", promote_response.data)
 
+    def test_only_superadmins_can_delete_another_admin(self):
+        superadmin_client = self.auth_client(self.admin)
+        admins = []
+        for username in ("regular_admin", "target_admin"):
+            response = superadmin_client.post(
+                "/api/auth/users/",
+                {
+                    "username": username,
+                    "email": f"{username}@example.com",
+                    "password": "StaffPass456!",
+                    "role": "admin",
+                    "is_superuser": True,
+                },
+                format="json",
+            )
+            self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+            admin = User.objects.get(username=username)
+            self.assertFalse(admin.is_superuser)
+            admins.append(admin)
+
+        regular_admin, target_admin = admins
+        regular_client = self.auth_client(regular_admin)
+        target_url = f"/api/auth/users/{target_admin.pk}/"
+
+        self.assertFalse(regular_client.get("/api/auth/users/me/").data["is_superuser"])
+        self.assertTrue(superadmin_client.get("/api/auth/users/me/").data["is_superuser"])
+        self.assertEqual(regular_client.delete(target_url).status_code, status.HTTP_403_FORBIDDEN)
+        self.assertEqual(
+            regular_client.patch(target_url, {"role": "manager"}, format="json").status_code,
+            status.HTTP_400_BAD_REQUEST,
+        )
+        self.assertEqual(
+            regular_client.delete(f"/api/auth/users/{self.admin.pk}/").status_code,
+            status.HTTP_403_FORBIDDEN,
+        )
+        self.assertEqual(
+            regular_client.delete(f"/api/auth/users/{self.waiter.pk}/").status_code,
+            status.HTTP_204_NO_CONTENT,
+        )
+        self.assertEqual(superadmin_client.delete(target_url).status_code, status.HTTP_204_NO_CONTENT)
+        self.assertFalse(User.objects.filter(pk=target_admin.pk).exists())
+
 
 class MenuAPITests(BaseAPITestCase):
     def test_staff_can_list_category_items_and_featured_menu_items(self):

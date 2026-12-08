@@ -42,6 +42,7 @@ function formatApiError(errorData) {
 
 function SettingsStaffAccountsPage({ user }) {
   const isManager = user?.role === "manager";
+  const isSuperadmin = user?.is_superuser === true;
   const { data: users, error, isLoading, setData: setUsers } = useAsyncData(() => listUsers());
   const [form, setForm] = useState(defaultForm);
   const [pageMessage, setPageMessage] = useState("");
@@ -144,7 +145,7 @@ function SettingsStaffAccountsPage({ user }) {
       stats={[
         <StatCard key="accounts" label="Accounts" value={String(visibleUserList.length)} note="Visible staff" />,
         <StatCard key="active" label="Active" value={String(visibleUserList.filter((account) => account.is_active).length)} note="Current access" />,
-        <StatCard key="delete" label="Deletion" value={isManager ? "Restricted" : "Enabled"} note={isManager ? "Manager safe mode" : "Owner only"} />,
+        <StatCard key="delete" label="Deletion" value={isManager ? "Restricted" : "Enabled"} note={isManager ? "Unavailable to managers" : "Only superadmins can delete admins"} />,
       ]}
       actions={
         <Button className="h-11 rounded-xl bg-slate-950 px-5 text-sm text-white hover:bg-slate-900" onClick={openCreateModal} type="button">
@@ -172,7 +173,7 @@ function SettingsStaffAccountsPage({ user }) {
                     <button className="rounded-xl border border-black/8 bg-white p-2 text-slate-600" onClick={() => openEditModal(account)} type="button">
                       <Pencil className="size-4" />
                     </button>
-                    {!isManager && account.id !== user?.id ? (
+                    {!isManager && account.id !== user?.id && (account.role !== "admin" || isSuperadmin) ? (
                       <button
                         className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-red-700"
                         disabled={busyId === account.id}
@@ -269,7 +270,7 @@ function SettingsStaffAccountsPage({ user }) {
               <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
                 <label className="block">
                   <span className="mb-2 block text-sm font-medium text-slate-700">Role</span>
-                  <select className="workspace-field w-full px-4 py-3 text-sm" name="role" onChange={handleChange} value={form.role}>
+                  <select className="workspace-field w-full px-4 py-3 text-sm" name="role" onChange={handleChange} value={form.role} disabled={!isSuperadmin && editingUserId !== null && form.role === "admin"}>
                     {(isManager ? ["waiter", "kitchen"] : ["admin", "manager", "waiter", "kitchen"]).map((roleOption) => (
                       <option key={roleOption} value={roleOption}>
                         {roleOption}

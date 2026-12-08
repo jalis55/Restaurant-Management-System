@@ -1,6 +1,7 @@
 from django.db.models import Q
 from rest_framework import mixins, status, viewsets
 from rest_framework.decorators import action
+from rest_framework.exceptions import PermissionDenied
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
@@ -54,6 +55,11 @@ class UserViewSet(
             return queryset.filter(Q(id=user.id) | Q(role__in=[UserRole.WAITER, UserRole.KITCHEN]))
 
         return queryset
+
+    def perform_destroy(self, instance):
+        if instance.role == UserRole.ADMIN and not self.request.user.is_superuser:
+            raise PermissionDenied("Only superadmins can delete admin accounts.")
+        super().perform_destroy(instance)
 
     @action(detail=False, methods=["get"], url_path="me")
     def me(self, request):

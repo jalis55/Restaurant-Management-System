@@ -24,11 +24,7 @@ class User(AbstractUser):
         return f"{self.username} ({self.role})"
 
     def save(self, *args, **kwargs):
-        if self.is_superuser or self.role == UserRole.ADMIN:
+        if self.is_superuser:
             self.role = UserRole.ADMIN
-            self.is_superuser = True
-            self.is_staff = True
-        else:
-            self.is_superuser = False
-            self.is_staff = self.role == UserRole.MANAGER
+        self.is_staff = self.role in {UserRole.ADMIN, UserRole.MANAGER}
         super().save(*args, **kwargs)

@@ -19,8 +19,9 @@ class UserSerializer(serializers.ModelSerializer):
             "phone",
             "is_active",
             "created_at",
+            "is_superuser",
         ]
-        read_only_fields = ["id", "created_at"]
+        read_only_fields = ["id", "created_at", "is_superuser"]
 
 
 class UserCreateSerializer(serializers.ModelSerializer):
@@ -65,6 +66,12 @@ class UserUpdateSerializer(UserSerializer):
         request = self.context.get("request")
         actor_role = getattr(request.user, "role", None)
         instance = getattr(self, "instance", None)
+
+        if (
+            instance and instance.role == UserRole.ADMIN and value != UserRole.ADMIN
+            and not request.user.is_superuser
+        ):
+            raise serializers.ValidationError("Only superadmins can change an admin account's role.")
 
         if actor_role != UserRole.MANAGER:
             return value
