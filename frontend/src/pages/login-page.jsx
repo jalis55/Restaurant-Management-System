@@ -66,6 +66,7 @@ function LoginPage() {
                   name="username"
                   type="text"
                   autoComplete="username"
+                  placeholder="demo"
                   required
                   value={form.username}
                   onChange={handleChange}
@@ -85,6 +86,7 @@ function LoginPage() {
                   name="password"
                   type="password"
                   autoComplete="current-password"
+                  placeholder="demo@123"
                   required
                   value={form.password}
                   onChange={handleChange}
