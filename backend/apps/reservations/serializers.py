@@ -1,8 +1,9 @@
-from django.db.models import Q
 from django.utils import timezone
 from rest_framework import serializers
 
-from apps.reservations.models import Reservation, ReservationStatus, Table
+from apps.reservations.models import (
+    ACTIVE_RESERVATION_STATUSES, Reservation, ReservationStatus, Table, overlapping_reservations,
+)
 
 
 class TableSerializer(serializers.ModelSerializer):
@@ -41,22 +42,18 @@ class ReservationSerializer(serializers.ModelSerializer):
         reserved_at = attrs.get("reserved_at", getattr(self.instance, "reserved_at", None))
         reserved_until = attrs.get("reserved_until", getattr(self.instance, "reserved_until", None))
         party_size = attrs.get("party_size", getattr(self.instance, "party_size", None))
+        status = attrs.get("status", getattr(self.instance, "status", ReservationStatus.PENDING))
+        table = Table.objects.select_for_update().get(pk=table.pk)
         if reserved_until <= reserved_at:
             raise serializers.ValidationError({"reserved_until": "Reservation end time must be after start time."})
         if party_size > table.capacity:
             raise serializers.ValidationError({"party_size": "Party size cannot exceed the selected table capacity."})
-        overlapping = Reservation.objects.filter(
-            table=table,
-            status__in=[
-                ReservationStatus.PENDING,
-                ReservationStatus.CONFIRMED,
-                ReservationStatus.SEATED,
-            ],
-        ).filter(Q(reserved_at__lt=reserved_until) & Q(reserved_until__gt=reserved_at))
-        if self.instance:
-            overlapping = overlapping.exclude(pk=self.instance.pk)
-        if overlapping.exists():
-            raise serializers.ValidationError({"table": "This table is already booked for the selected time range."})
+        if status in ACTIVE_RESERVATION_STATUSES:
+            overlapping = overlapping_reservations(reserved_at, reserved_until).filter(table=table)
+            if self.instance:
+                overlapping = overlapping.exclude(pk=self.instance.pk)
+            if overlapping.exists():
+                raise serializers.ValidationError({"table": "This table is already booked for the selected time range."})
         return attrs
 
     def create(self, validated_data):

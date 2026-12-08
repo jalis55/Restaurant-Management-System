@@ -333,6 +333,38 @@ class MenuAPITests(BaseAPITestCase):
 
 
 class OrdersAPITests(BaseAPITestCase):
+    def test_order_creation_rolls_back_when_saving_items_fails(self):
+        client = self.auth_client(self.waiter)
+        previous_count = Order.objects.count()
+        with patch("apps.orders.serializers.OrderItem.objects.create", side_effect=RuntimeError("write failed")):
+            with self.assertRaisesMessage(RuntimeError, "write failed"):
+                client.post(
+                    "/api/orders/",
+                    {"order_type": OrderType.DINE_IN, "table_number": 7,
+                     "items": [{"menu_item": self.menu_item.pk, "quantity": 1}]},
+                    format="json",
+                )
+
+        self.assertEqual(Order.objects.count(), previous_count)
+
+    def test_channel_failure_does_not_fail_order_creation(self):
+        client = self.auth_client(self.waiter)
+        with patch("apps.orders.events.get_channel_layer", side_effect=RuntimeError("channel unavailable")) as layer:
+            with self.assertLogs("django.test", level="ERROR"):
+                with self.captureOnCommitCallbacks(execute=True) as callbacks:
+                    response = client.post(
+                        "/api/orders/",
+                        {"order_type": OrderType.DINE_IN, "table_number": 7,
+                         "items": [{"menu_item": self.menu_item.pk, "quantity": 1}]},
+                        format="json",
+                    )
+                    layer.assert_not_called()
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(len(callbacks), 1)
+        layer.assert_called_once()
+        self.assertTrue(Order.objects.filter(pk=response.data["id"]).exists())
+
     @patch("apps.orders.serializers.broadcast_order_event")
     def test_waiter_can_create_order_and_kitchen_can_update_status(self, broadcast_event):
         waiter_client = self.auth_client(self.waiter)
@@ -788,6 +820,42 @@ class ReservationAPITests(BaseAPITestCase):
             format="json",
         )
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_cancelled_reservation_cannot_be_reactivated_over_an_existing_booking(self):
+        start = timezone.now() + timedelta(hours=4)
+        cancelled = Reservation.objects.create(
+            table=self.table,
+            guest_name="Cancelled",
+            guest_phone="111",
+            party_size=2,
+            reserved_at=start,
+            reserved_until=start + timedelta(hours=1),
+            status=ReservationStatus.CANCELLED,
+            created_by=self.waiter,
+        )
+        Reservation.objects.create(
+            table=self.table,
+            guest_name="Booked",
+            guest_phone="222",
+            party_size=2,
+            reserved_at=cancelled.reserved_at,
+            reserved_until=cancelled.reserved_until,
+            status=ReservationStatus.CONFIRMED,
+            created_by=self.waiter,
+        )
+
+        client = self.auth_client(self.waiter)
+        for suffix in ("", "update_status/"):
+            with self.subTest(endpoint=suffix):
+                response = client.patch(
+                    f"/api/reservations/{cancelled.pk}/{suffix}",
+                    {"status": ReservationStatus.CONFIRMED},
+                    format="json",
+                )
+                self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+        cancelled.refresh_from_db()
+        self.assertEqual(cancelled.status, ReservationStatus.CANCELLED)
 
 
 class BillingSettingsAPITests(BaseAPITestCase):

@@ -113,6 +113,8 @@ else:
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
             "NAME": BASE_DIR / "db.sqlite3",
+            # SQLite has no row locks. Acquire the write lock before reservation validation.
+            "OPTIONS": {"transaction_mode": "IMMEDIATE"},
         }
     }
 

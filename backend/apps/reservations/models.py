@@ -12,6 +12,21 @@ class ReservationStatus(models.TextChoices):
     NO_SHOW = "no_show", "No Show"
 
 
+ACTIVE_RESERVATION_STATUSES = (
+    ReservationStatus.PENDING,
+    ReservationStatus.CONFIRMED,
+    ReservationStatus.SEATED,
+)
+
+
+def overlapping_reservations(start, end):
+    return Reservation.objects.filter(
+        status__in=ACTIVE_RESERVATION_STATUSES,
+        reserved_at__lt=end,
+        reserved_until__gt=start,
+    )
+
+
 class Table(models.Model):
     number = models.PositiveIntegerField(unique=True)
     capacity = models.PositiveIntegerField()

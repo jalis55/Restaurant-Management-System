@@ -1,6 +1,7 @@
 from decimal import Decimal
 
 from django.core.exceptions import ValidationError as DjangoValidationError
+from django.db import transaction
 from django.utils import timezone
 from rest_framework import serializers
 
@@ -90,6 +91,7 @@ class OrderSerializer(serializers.ModelSerializer):
             return ""
         return obj.billed_by.get_full_name()
 
+    @transaction.atomic
     def create(self, validated_data):
         items_data = validated_data.pop("items")
         validated_data["created_by"] = self.context["request"].user
@@ -112,6 +114,7 @@ class OrderSerializer(serializers.ModelSerializer):
         broadcast_order_event("order.created", OrderSerializer(order, context=self.context).data, actor=self.context["request"].user)
         return order
 
+    @transaction.atomic
     def update(self, instance, validated_data):
         items_data = validated_data.pop("items", None)
         for attr, value in validated_data.items():
@@ -153,6 +156,7 @@ class OrderStatusUpdateSerializer(serializers.Serializer):
 
         return value
 
+    @transaction.atomic
     def save(self, **kwargs):
         order = self.context["order"]
         try:
@@ -172,6 +176,7 @@ class CounterItemServeSerializer(serializers.Serializer):
             raise serializers.ValidationError({"detail": "Kitchen cannot serve counter items."})
         return attrs
 
+    @transaction.atomic
     def save(self, **kwargs):
         order = self.context["order"]
         request = self.context["request"]
@@ -235,6 +240,7 @@ class OrderBillingSerializer(serializers.Serializer):
         attrs["discount_value"] = discount_value
         return attrs
 
+    @transaction.atomic
     def save(self, **kwargs):
         order = self.context["order"]
         request = self.context["request"]
@@ -272,6 +278,7 @@ class OrderAddItemsSerializer(serializers.Serializer):
             raise serializers.ValidationError({"detail": "Add at least one item or a note."})
         return attrs
 
+    @transaction.atomic
     def save(self, **kwargs):
         order = self.context["order"]
         request = self.context["request"]
