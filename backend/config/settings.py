@@ -2,11 +2,13 @@ import os
 import socket
 from datetime import timedelta
 from pathlib import Path
-from urllib.parse import urlparse, urlunparse
+from urllib.parse import parse_qsl, unquote, urlparse, urlunparse
 
+from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env.local")
 load_dotenv(BASE_DIR / ".env")
 
 
@@ -96,7 +98,23 @@ TEMPLATES = [
 WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
 
-if os.getenv("DB_NAME"):
+database_url = os.getenv("DATABASE_URL")
+if database_url:
+    database = urlparse(database_url)
+    if database.scheme not in {"postgres", "postgresql"} or not database.hostname or not database.path.strip("/"):
+        raise ImproperlyConfigured("DATABASE_URL must point to a PostgreSQL database.")
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": unquote(database.path.lstrip("/")),
+            "USER": unquote(database.username or ""),
+            "PASSWORD": unquote(database.password or ""),
+            "HOST": database.hostname,
+            "PORT": database.port or 5432,
+            "OPTIONS": dict(parse_qsl(database.query)),
+        }
+    }
+elif os.getenv("DB_NAME"):
     db_host = os.getenv("DB_HOST", "127.0.0.1")
     DATABASES = {
         "default": {
@@ -109,14 +127,8 @@ if os.getenv("DB_NAME"):
         }
     }
 else:
-    DATABASES = {
-        "default": {
-            "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
-            # SQLite has no row locks. Acquire the write lock before reservation validation.
-            "OPTIONS": {"transaction_mode": "IMMEDIATE"},
-        }
-    }
+    raise ImproperlyConfigured("Set DATABASE_URL or DB_NAME to configure PostgreSQL.")
+
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},

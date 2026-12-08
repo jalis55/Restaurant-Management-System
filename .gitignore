@@ -12,3 +12,6 @@ project.toml
 main.py
 uv.lock
 .python-version
+
+# Local database credentials
+/backend/.env.local
