@@ -42,7 +42,14 @@ def resolve_service_url(url: str, fallback_host: str = "127.0.0.1") -> str:
     netloc = f"{auth}{resolved_host}{port}"
     return urlunparse(parsed._replace(netloc=netloc))
 
-SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key")
+ON_VERCEL = os.getenv("VERCEL") == "1"
+if ON_VERCEL:
+    SECRET_KEY = os.getenv("SECRET_KEY")
+    if not SECRET_KEY:
+        raise ImproperlyConfigured("Set SECRET_KEY in the Vercel project environment.")
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+else:
+    SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key")
 DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 ALLOWED_HOSTS = [host.strip() for host in os.getenv("ALLOWED_HOSTS", "*").split(",") if host.strip()]
 
@@ -213,5 +220,5 @@ else:
         }
     }
 
-CORS_ALLOW_ALL_ORIGINS = True # For development
+CORS_ALLOW_ALL_ORIGINS = not ON_VERCEL
 CORS_ALLOW_CREDENTIALS = True
