@@ -48,7 +48,6 @@ function SettingsBillingRulesPage() {
 
   return (
     <PageShell
-      eyebrow="Settings"
       title="Billing Rules"
       description="Set the restaurant-wide tax and service charge once here. Final billing will use these values automatically."
       stats={[
@@ -67,7 +66,7 @@ function SettingsBillingRulesPage() {
               <label className="block">
                 <span className="mb-2 block text-sm font-medium text-slate-700">Tax percentage</span>
                 <input
-                  className="w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none"
+                  className="workspace-field w-full px-4 py-3 text-sm"
                   disabled={isLoading}
                   min="0"
                   name="tax_percentage"
@@ -81,7 +80,7 @@ function SettingsBillingRulesPage() {
               <label className="block">
                 <span className="mb-2 block text-sm font-medium text-slate-700">Service charge percentage</span>
                 <input
-                  className="w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none"
+                  className="workspace-field w-full px-4 py-3 text-sm"
                   disabled={isLoading}
                   min="0"
                   name="service_charge_percentage"

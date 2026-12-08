@@ -132,7 +132,6 @@ function OperationsTablesPage() {
 
   return (
     <PageShell
-      eyebrow="Operations"
       title="Tables"
       description="See room readiness, capacity usage, and which tables need the quickest turn-around."
       actions={
@@ -236,7 +235,7 @@ function OperationsTablesPage() {
                 <label className="block">
                   <span className="mb-2 block text-sm font-medium text-slate-700">Table number</span>
                   <input
-                    className="w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none"
+                    className="workspace-field w-full px-4 py-3 text-sm"
                     min="1"
                     name="number"
                     onChange={handleChange}
@@ -249,7 +248,7 @@ function OperationsTablesPage() {
                 <label className="block">
                   <span className="mb-2 block text-sm font-medium text-slate-700">Capacity</span>
                   <input
-                    className="w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none"
+                    className="workspace-field w-full px-4 py-3 text-sm"
                     min="1"
                     name="capacity"
                     onChange={handleChange}
@@ -262,7 +261,7 @@ function OperationsTablesPage() {
 
               <label className="block">
                 <span className="mb-2 block text-sm font-medium text-slate-700">Location</span>
-                <input className="w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none" name="location" onChange={handleChange} value={form.location} />
+                <input className="workspace-field w-full px-4 py-3 text-sm" name="location" onChange={handleChange} value={form.location} />
               </label>
 
               <label className="flex items-center gap-3 rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm text-slate-700">

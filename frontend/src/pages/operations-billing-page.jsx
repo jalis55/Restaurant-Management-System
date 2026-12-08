@@ -1,5 +1,5 @@
 import { DollarSign, Percent, ReceiptText } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { DataState } from "@/components/data-state";
@@ -133,7 +133,6 @@ function OperationsBillingPage() {
   const navigate = useNavigate();
   const { data: orders, error, isLoading, setData: setOrders } = useAsyncData(() => listOrders());
   const { data: billingSettings, error: billingSettingsError, isLoading: isBillingSettingsLoading } = useAsyncData(() => getBillingSettings());
-  const [message, setMessage] = useState("");
 
   const servedOrders = useMemo(() => {
     const orderList = orders ?? [];
@@ -173,17 +172,14 @@ function OperationsBillingPage() {
 
   return (
     <PageShell
-      eyebrow="Operations"
       title="Billing"
-      description="Managers can review served orders in summary first, then open a full finalize modal with tax, service, offers, and final discount details."
+      description="Review served orders and finalize bills."
       stats={[
         <StatCard key="served" label="Served orders" value={String(servedOrders.length)} note="Waiting or completed billing" />,
         <StatCard key="pending" label="Pending billing" value={String(unbilledOrders.length)} note="Served but not finalized" />,
         <StatCard key="revenue" label="Billed revenue" value={formatMoney(billedRevenue)} note="Net total after discounts" />,
       ]}
     >
-      {message ? <div className="mb-4 rounded-2xl border border-black/6 bg-white px-4 py-3 text-sm text-slate-600">{message}</div> : null}
-
       <DataState
         isLoading={isLoading || isBillingSettingsLoading}
         error={error || billingSettingsError}

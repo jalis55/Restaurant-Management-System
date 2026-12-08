@@ -8,7 +8,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useAsyncData } from "@/hooks/use-async-data";
 import { useOrderEvents } from "@/hooks/use-order-events";
 import { listActiveOrders, serveCounterItems, updateOrderStatus } from "@/lib/api";
-import { formatOrderStatus, getNextOrderStatuses, getOrderActionButtonClass, getOrderTone } from "@/lib/order-utils";
+import { formatOrderStatus, getOrderActionButtonClass, getOrderTone } from "@/lib/order-utils";
 
 
 function isActiveOrder(order) {
@@ -126,7 +126,6 @@ function StaffActiveOrdersPage() {
 
   return (
     <PageShell
-      eyebrow="Staff Panel"
       title="Active Orders"
       description="Follow the live order list, keep an eye on delays, and stay aligned with the kitchen queue."
       stats={[

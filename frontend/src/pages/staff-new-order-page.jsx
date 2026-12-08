@@ -115,7 +115,6 @@ function StaffNewOrderPage() {
 
   return (
     <PageShell
-      eyebrow="Staff Panel"
       title="Create Order"
       description="Open a fresh order fast, capture table details, and hand it off to the service flow immediately."
       stats={[
@@ -132,7 +131,7 @@ function StaffNewOrderPage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block">
                   <span className="mb-2 block text-sm font-medium text-slate-700">Order type</span>
-                  <select className="w-full rounded-2xl border border-black/8 bg-[#f7f7f4] px-4 py-3 text-sm outline-none" name="order_type" onChange={handleFormChange} value={form.order_type}>
+                  <select className="workspace-field w-full px-4 py-3 text-sm" name="order_type" onChange={handleFormChange} value={form.order_type}>
                     {["dine_in", "takeaway", "delivery"].map((type) => (
                       <option key={type} value={type}>
                         {type.replace("_", " ")}
@@ -144,7 +143,7 @@ function StaffNewOrderPage() {
                 <label className="block">
                   <span className="mb-2 block text-sm font-medium text-slate-700">Table</span>
                   <select
-                    className="w-full rounded-2xl border border-black/8 bg-[#f7f7f4] px-4 py-3 text-sm outline-none"
+                    className="workspace-field w-full px-4 py-3 text-sm"
                     disabled={form.order_type !== "dine_in"}
                     name="table_number"
                     onChange={handleFormChange}
@@ -162,13 +161,13 @@ function StaffNewOrderPage() {
 
               <label className="block">
                 <span className="mb-2 block text-sm font-medium text-slate-700">Order notes</span>
-                <textarea className="min-h-28 w-full rounded-2xl border border-black/8 bg-[#f7f7f4] px-4 py-3 text-sm outline-none" name="notes" onChange={handleFormChange} value={form.notes} />
+                <textarea className="workspace-field min-h-28 w-full px-4 py-3 text-sm" name="notes" onChange={handleFormChange} value={form.notes} />
               </label>
 
               <div className="space-y-3">
                 {form.items.map((line, index) => (
                   <div key={`${index}-${line.menu_item}`} className="grid gap-3 rounded-2xl border border-black/6 bg-[#f7f7f4] p-4 sm:grid-cols-[1.5fr_0.5fr_1fr]">
-                    <select className="rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none" onChange={(event) => handleLineChange(index, "menu_item", event.target.value)} value={line.menu_item}>
+                    <select className="workspace-field px-4 py-3 text-sm" onChange={(event) => handleLineChange(index, "menu_item", event.target.value)} value={line.menu_item}>
                       <option value="">Select item</option>
                       {menuItems.map((item) => (
                         <option key={item.id} value={item.id}>
@@ -176,8 +175,8 @@ function StaffNewOrderPage() {
                         </option>
                       ))}
                     </select>
-                    <input className="rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none" min="1" onChange={(event) => handleLineChange(index, "quantity", event.target.value)} type="number" value={line.quantity} />
-                    <input className="rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none" onChange={(event) => handleLineChange(index, "notes", event.target.value)} placeholder="Line notes" value={line.notes} />
+                    <input className="workspace-field px-4 py-3 text-sm" min="1" onChange={(event) => handleLineChange(index, "quantity", event.target.value)} type="number" value={line.quantity} />
+                    <input className="workspace-field px-4 py-3 text-sm" onChange={(event) => handleLineChange(index, "notes", event.target.value)} placeholder="Line notes" value={line.notes} />
                   </div>
                 ))}
               </div>

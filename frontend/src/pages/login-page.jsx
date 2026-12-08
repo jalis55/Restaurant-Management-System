@@ -1,4 +1,4 @@
-import { ArrowRight, Coffee, LoaderCircle, LockKeyhole, UserRound, UtensilsCrossed } from "lucide-react";
+import { ArrowRight, LoaderCircle, LockKeyhole, UserRound, UtensilsCrossed } from "lucide-react";
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -37,151 +37,85 @@ function LoginPage() {
   }
 
   return (
-    <div className="relative min-h-screen bg-gradient-to-br from-[#0f172a] via-[#1e293b] to-[#0f172a] text-white">
-      {/* Subtle background overlay – restaurant vibe */}
-      <div className="pointer-events-none absolute inset-0 opacity-20 mix-blend-soft-light">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_25%,#f59e0b22,transparent_40%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_85%_75%,#c026d31a,transparent_45%)]" />
-      </div>
-
-      <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col items-center justify-center gap-10 px-5 py-12 sm:px-8 lg:flex-row lg:gap-16 lg:px-12">
-        {/* Left – Welcome / Branding */}
-        <div className="w-full max-w-lg lg:max-w-xl">
+    <main className="grid min-h-dvh place-items-center bg-workspace px-4 py-8 sm:px-6">
+      <div className="grid w-full max-w-4xl overflow-hidden rounded-2xl border border-workspace-border bg-white shadow-sm md:grid-cols-[0.9fr_1.1fr]">
+        <div className="flex flex-col justify-center gap-5 bg-brand-dark p-7 text-white md:p-10">
           <div className="flex items-center gap-3">
-            <div className="rounded-2xl bg-gradient-to-br from-amber-600 to-amber-800 p-3.5 shadow-lg">
-              <UtensilsCrossed className="h-8 w-8 text-white" />
+            <div className="grid size-10 place-items-center rounded-xl bg-brand text-brand-dark">
+              <UtensilsCrossed className="size-5" aria-hidden="true" />
             </div>
-            <h1 className="bg-gradient-to-r from-amber-300 via-white to-amber-200 bg-clip-text text-4xl font-bold tracking-tight text-transparent sm:text-5xl">
-              Staff Portal
-            </h1>
+            <p className="text-lg font-semibold tracking-tight">KitchenSync</p>
           </div>
-
-          <p className="mt-6 text-xl font-medium text-amber-100/90 sm:text-2xl">
-            Good to see you back in the kitchen.
+          <p className="text-sm leading-6 text-white/75">
+            Manage orders, reservations, and menus from the staff workspace.
           </p>
-
-          <p className="mt-4 text-base leading-relaxed text-slate-300">
-            Sign in to manage orders, update menu, track tables, and keep service running smoothly.
-          </p>
-
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
-            {[
-              { icon: Coffee, text: "Real-time order flow" },
-              { icon: UtensilsCrossed, text: "Menu & inventory control" },
-              { icon: UserRound, text: "Staff clock-in ready" },
-              { icon: ArrowRight, text: "Fast dashboard access" },
-            ].map((item) => (
-              <div
-                key={item.text}
-                className="flex items-center gap-3 rounded-xl border border-slate-700/50 bg-slate-800/40 px-4 py-3 backdrop-blur-sm"
-              >
-                <item.icon className="h-5 w-5 text-amber-400" />
-                <span className="text-sm font-medium text-slate-200">{item.text}</span>
-              </div>
-            ))}
-          </div>
         </div>
 
-        {/* Right – Login Form – POS terminal style */}
-        <div className="w-full max-w-md rounded-3xl border border-slate-700/60 bg-gradient-to-b from-slate-900/90 to-slate-950/90 p-8 shadow-2xl shadow-black/60 backdrop-blur-md sm:p-10">
-          <div className="flex items-center gap-4">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-600 to-amber-800 shadow-md">
-              <UserRound className="h-7 w-7 text-white" />
-            </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-amber-400/80">
-                Restaurant Staff
-              </p>
-              <h2 className="mt-1 text-2xl font-bold tracking-tight text-white">Sign In</h2>
-            </div>
-          </div>
+        <div className="p-7 sm:p-9 md:p-10">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Staff sign in</h1>
 
-          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-            {/* Username */}
-            <div className="space-y-2">
-              <label htmlFor="username" className="block text-sm font-medium text-slate-300">
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+            <div className="space-y-1.5">
+              <label htmlFor="username" className="block text-sm font-medium text-foreground">
                 Username / Staff ID
               </label>
               <div className="relative">
-                <UserRound className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+                <UserRound className="pointer-events-none absolute inset-y-0 left-3 my-auto size-4 text-muted-foreground" aria-hidden="true" />
                 <input
                   id="username"
                   name="username"
                   type="text"
+                  autoComplete="username"
                   required
                   value={form.username}
                   onChange={handleChange}
-                  placeholder="staff001"
-                  className="h-12 w-full rounded-xl border border-slate-600 bg-slate-800/60 pl-11 pr-4 text-white outline-none placeholder:text-slate-500 focus:border-amber-500/70 focus:ring-2 focus:ring-amber-500/20"
+                  className="workspace-field h-11 w-full pl-9 pr-3 text-sm"
                 />
               </div>
             </div>
 
-            {/* Password */}
-            <div className="space-y-2">
-              <label htmlFor="password" className="block text-sm font-medium text-slate-300">
+            <div className="space-y-1.5">
+              <label htmlFor="password" className="block text-sm font-medium text-foreground">
                 Password
               </label>
               <div className="relative">
-                <LockKeyhole className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+                <LockKeyhole className="pointer-events-none absolute inset-y-0 left-3 my-auto size-4 text-muted-foreground" aria-hidden="true" />
                 <input
                   id="password"
                   name="password"
                   type="password"
+                  autoComplete="current-password"
                   required
                   value={form.password}
                   onChange={handleChange}
-                  placeholder="••••••••"
-                  className="h-12 w-full rounded-xl border border-slate-600 bg-slate-800/60 pl-11 pr-4 text-white outline-none placeholder:text-slate-500 focus:border-amber-500/70 focus:ring-2 focus:ring-amber-500/20"
+                  className="workspace-field h-11 w-full pl-9 pr-3 text-sm"
                 />
               </div>
             </div>
 
-            {error && (
-              <div className="rounded-xl border border-red-600/40 bg-red-950/40 px-4 py-3 text-sm text-red-200">
+            {error ? (
+              <div className="rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700" role="alert">
                 {error}
               </div>
-            )}
+            ) : null}
 
-            {isSubmitting && (
-              <div className="rounded-2xl border border-amber-500/20 bg-amber-500/8 p-4">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-amber-400/25 bg-amber-400/10">
-                    <LoaderCircle className="h-5 w-5 animate-spin text-amber-300" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-amber-100">Authenticating your session</p>
-                    <p className="text-xs text-amber-100/65">We&apos;re signing you in and loading the dashboard.</p>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            <Button
-              type="submit"
-              disabled={isSubmitting}
-              className="h-12 w-full rounded-xl bg-gradient-to-r from-amber-600 to-amber-700 text-base font-semibold text-white shadow-lg hover:from-amber-500 hover:to-amber-600 disabled:cursor-not-allowed disabled:opacity-80"
-            >
+            <Button type="submit" disabled={isSubmitting} className="h-11 w-full">
               {isSubmitting ? (
                 <>
-                  <LoaderCircle className="h-5 w-5 animate-spin" />
-                  <span>Signing in...</span>
+                  <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
+                  Signing in…
                 </>
               ) : (
                 <>
-                  <span>Enter Kitchen</span>
-                  <ArrowRight className="ml-2 h-5 w-5" />
+                  Sign in
+                  <ArrowRight className="size-4" aria-hidden="true" />
                 </>
               )}
             </Button>
-
-            <p className="pt-2 text-center text-xs text-slate-400">
-              Secure access • HTTP-only session • Restaurant Ops
-            </p>
           </form>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 

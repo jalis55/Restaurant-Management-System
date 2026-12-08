@@ -10,7 +10,6 @@ function ReportsTopItemsPage() {
 
   return (
     <PageShell
-      eyebrow="Reports"
       title="Top Items Report"
       description="See which menu items are performing best and where demand is starting to fade."
       stats={[

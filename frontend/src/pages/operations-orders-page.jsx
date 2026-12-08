@@ -81,7 +81,6 @@ function OperationsOrdersPage() {
 
   return (
     <PageShell
-      eyebrow="Operations"
       title="Orders"
       description="Monitor in-flight orders, service timings, and fulfillment flow across the dining room and kitchen."
       stats={[

@@ -5,10 +5,9 @@ import { canAccessPath, getDefaultPathForRole, getUserRole } from "@/lib/navigat
 
 function AuthLoadingScreen() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[radial-gradient(circle_at_top,_#fdfdf9_0%,_#f3f3ee_42%,_#ecece6_100%)] px-6">
-      <div className="rounded-[28px] border border-black/6 bg-white px-8 py-6 text-center shadow-[0_18px_50px_rgba(15,23,42,0.08)]">
-        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-slate-400">Authenticating</p>
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight text-slate-950">Checking your session</h1>
+    <div className="flex min-h-screen items-center justify-center bg-workspace px-6">
+      <div className="workspace-panel px-8 py-6 text-center" role="status">
+        <h1 className="text-xl font-semibold tracking-tight text-slate-950">Checking your session</h1>
         <p className="mt-2 text-sm text-slate-500">One moment while we connect you to the dashboard.</p>
       </div>
     </div>

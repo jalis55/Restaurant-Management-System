@@ -6,7 +6,6 @@ import { PageShell } from "@/components/page-shell";
 function NewRfqPage() {
   return (
     <PageShell
-      eyebrow="Procurement"
       title="New RFQ"
       description="A dedicated page for drafting a fresh request for quotation."
       actions={

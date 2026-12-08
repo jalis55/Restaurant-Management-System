@@ -31,7 +31,6 @@ function RoleOverviewPage({ user }) {
 
   return (
     <PageShell
-      eyebrow="Admin Panel"
       title="Dashboard"
       description="A control room for restaurant operations, service pace, and management visibility."
       actions={

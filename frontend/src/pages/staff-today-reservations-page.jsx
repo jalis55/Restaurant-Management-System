@@ -135,7 +135,6 @@ function StaffTodayReservationsPage() {
 
   return (
     <PageShell
-      eyebrow="Staff Panel"
       title="Today's Reservations"
       description="Manage today's bookings, upcoming arrivals, and the notes your front-of-house team needs on hand."
       actions={
@@ -238,7 +237,7 @@ function StaffTodayReservationsPage() {
                   <label key={name} className="block">
                     <span className="mb-2 block text-sm font-medium text-slate-700">{label}</span>
                     <input
-                      className="w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none"
+                      className="workspace-field w-full px-4 py-3 text-sm"
                       min={name === "party_size" ? "1" : undefined}
                       name={name}
                       onChange={handleFormChange}
@@ -254,7 +253,7 @@ function StaffTodayReservationsPage() {
                 <label className="block">
                   <span className="mb-2 block text-sm font-medium text-slate-700">Table</span>
                   <select
-                    className="w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none"
+                    className="workspace-field w-full px-4 py-3 text-sm"
                     name="table"
                     onChange={handleFormChange}
                     required
@@ -272,7 +271,7 @@ function StaffTodayReservationsPage() {
                 <label className="block">
                   <span className="mb-2 block text-sm font-medium text-slate-700">Reserved at</span>
                   <input
-                    className="w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none"
+                    className="workspace-field w-full px-4 py-3 text-sm"
                     name="reserved_at"
                     onChange={handleFormChange}
                     required
@@ -284,7 +283,7 @@ function StaffTodayReservationsPage() {
                 <label className="block">
                   <span className="mb-2 block text-sm font-medium text-slate-700">Reserved until</span>
                   <input
-                    className="w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none"
+                    className="workspace-field w-full px-4 py-3 text-sm"
                     name="reserved_until"
                     onChange={handleFormChange}
                     required
@@ -297,7 +296,7 @@ function StaffTodayReservationsPage() {
               <label className="block">
                 <span className="mb-2 block text-sm font-medium text-slate-700">Special requests</span>
                 <textarea
-                  className="min-h-28 w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none"
+                  className="workspace-field min-h-28 w-full px-4 py-3 text-sm"
                   name="special_requests"
                   onChange={handleFormChange}
                   value={form.special_requests}

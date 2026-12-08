@@ -109,7 +109,7 @@ function OrderAdditionsModal({ open, order, onClose, onSaved }) {
           <div className="space-y-3">
             {form.items.map((line, index) => (
               <div key={`${index}-${line.menu_item}`} className="grid gap-3 rounded-2xl border border-black/6 bg-[#f7f7f4] p-4 sm:grid-cols-[1.5fr_0.5fr_1fr_auto]">
-                <select className="rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none" onChange={(event) => handleLineChange(index, "menu_item", event.target.value)} value={line.menu_item}>
+                <select className="workspace-field px-4 py-3 text-sm" onChange={(event) => handleLineChange(index, "menu_item", event.target.value)} value={line.menu_item}>
                   <option value="">Select item</option>
                   {menuItems.map((item) => (
                     <option key={item.id} value={item.id}>
@@ -117,8 +117,8 @@ function OrderAdditionsModal({ open, order, onClose, onSaved }) {
                     </option>
                   ))}
                 </select>
-                <input className="rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none" min="1" onChange={(event) => handleLineChange(index, "quantity", event.target.value)} type="number" value={line.quantity} />
-                <input className="rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none" onChange={(event) => handleLineChange(index, "notes", event.target.value)} placeholder="Line notes" value={line.notes} />
+                <input className="workspace-field px-4 py-3 text-sm" min="1" onChange={(event) => handleLineChange(index, "quantity", event.target.value)} type="number" value={line.quantity} />
+                <input className="workspace-field px-4 py-3 text-sm" onChange={(event) => handleLineChange(index, "notes", event.target.value)} placeholder="Line notes" value={line.notes} />
                 <button
                   className="rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm font-medium text-slate-500 transition hover:text-slate-900"
                   onClick={() => removeLine(index)}
@@ -137,7 +137,7 @@ function OrderAdditionsModal({ open, order, onClose, onSaved }) {
 
           <label className="block">
             <span className="mb-2 block text-sm font-medium text-slate-700">Additional note</span>
-            <textarea className="min-h-28 w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none" name="note" onChange={handleChange} value={form.note} />
+            <textarea className="workspace-field min-h-28 w-full px-4 py-3 text-sm" name="note" onChange={handleChange} value={form.note} />
           </label>
 
           <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:justify-end">

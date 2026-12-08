@@ -34,7 +34,6 @@ function SettingsProfilePage({ user }) {
 
   return (
     <PageShell
-      eyebrow="Settings"
       title="Profile"
       description="Update your profile, contact information, and the account details used across the workspace."
       stats={[
@@ -70,7 +69,7 @@ function SettingsProfilePage({ user }) {
             <label className="block">
               <span className="mb-2 block text-sm font-medium text-slate-700">Current password</span>
               <input
-                className="w-full rounded-2xl border border-black/8 bg-[#f7f7f4] px-4 py-3 text-sm outline-none"
+                className="workspace-field w-full px-4 py-3 text-sm"
                 name="old_password"
                 onChange={handleChange}
                 type="password"
@@ -81,7 +80,7 @@ function SettingsProfilePage({ user }) {
             <label className="block">
               <span className="mb-2 block text-sm font-medium text-slate-700">New password</span>
               <input
-                className="w-full rounded-2xl border border-black/8 bg-[#f7f7f4] px-4 py-3 text-sm outline-none"
+                className="workspace-field w-full px-4 py-3 text-sm"
                 name="new_password"
                 onChange={handleChange}
                 type="password"

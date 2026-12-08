@@ -18,7 +18,6 @@ function ReportsBillsPage() {
 
   return (
     <PageShell
-      eyebrow="Reports"
       title="Bills Report"
       description="Browse finalized bills, review discount activity, and download a detailed PDF copy for any billed order."
       stats={[

@@ -43,7 +43,6 @@ function ProductsPage() {
 
   return (
     <PageShell
-      eyebrow="Inventory"
       title="My products"
       description="Manage SKUs, monitor stock, and track incoming inventory."
       actions={

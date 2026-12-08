@@ -188,7 +188,6 @@ function OperationsBillingDetailPage() {
 
   return (
     <PageShell
-      eyebrow="Operations"
       title="Finalize Billing"
       description="Review the served order, confirm the bill summary, apply any manager discount, and finalize the bill."
       actions={
@@ -265,7 +264,7 @@ function OperationsBillingDetailPage() {
                   <label className="block">
                     <span className="mb-1.5 block text-sm font-medium text-slate-700">Discount type</span>
                     <select
-                      className="w-full rounded-xl border border-black/8 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-slate-950"
+                      className="workspace-field w-full px-4 py-3 text-sm text-slate-900"
                       name="discount_type"
                       onChange={handleFormChange}
                       value={form.discount_type}
@@ -279,7 +278,7 @@ function OperationsBillingDetailPage() {
                   <label className="block">
                     <span className="mb-1.5 block text-sm font-medium text-slate-700">Discount value</span>
                     <input
-                      className="w-full rounded-xl border border-black/8 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-slate-950"
+                      className="workspace-field w-full px-4 py-3 text-sm text-slate-900"
                       disabled={isDiscountDisabled}
                       min="0"
                       name="discount_value"

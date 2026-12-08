@@ -130,7 +130,6 @@ function MenuCategoriesPage() {
 
   return (
     <PageShell
-      eyebrow="Menu"
       title="Menu Categories"
       description="Organize the structure of the menu so item groupings stay clean and fast to manage."
       actions={
@@ -228,18 +227,18 @@ function MenuCategoriesPage() {
 
               <label className="block">
                 <span className="mb-2 block text-sm font-medium text-slate-700">Name</span>
-                <input className="w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none" name="name" onChange={handleChange} required value={form.name} />
+                <input className="workspace-field w-full px-4 py-3 text-sm" name="name" onChange={handleChange} required value={form.name} />
               </label>
 
               <label className="block">
                 <span className="mb-2 block text-sm font-medium text-slate-700">Description</span>
-                <textarea className="min-h-28 w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none" name="description" onChange={handleChange} value={form.description} />
+                <textarea className="workspace-field min-h-28 w-full px-4 py-3 text-sm" name="description" onChange={handleChange} value={form.description} />
               </label>
 
               <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
                 <label className="block">
                   <span className="mb-2 block text-sm font-medium text-slate-700">Display order</span>
-                  <input className="w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none" min="0" name="display_order" onChange={handleChange} type="number" value={form.display_order} />
+                  <input className="workspace-field w-full px-4 py-3 text-sm" min="0" name="display_order" onChange={handleChange} type="number" value={form.display_order} />
                 </label>
 
                 <label className="flex items-center gap-3 rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm text-slate-700">

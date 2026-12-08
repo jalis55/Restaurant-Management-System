@@ -215,7 +215,6 @@ function MenuItemsPage() {
 
   return (
     <PageShell
-      eyebrow="Menu"
       title="Menu Items"
       description="Manage item availability, pricing, prep details, and what the floor can currently sell."
       actions={
@@ -243,7 +242,7 @@ function MenuItemsPage() {
           <div className="grid gap-4 rounded-[24px] border border-black/6 bg-[#f7f7f4] p-4 sm:grid-cols-2">
             <label className="block">
               <span className="mb-2 block text-sm font-medium text-slate-700">Category filter</span>
-              <select className="w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none" name="category" onChange={handleFilterChange} value={filters.category}>
+              <select className="workspace-field w-full px-4 py-3 text-sm" name="category" onChange={handleFilterChange} value={filters.category}>
                 <option value="all">All categories</option>
                 {categoryList.map((category) => (
                   <option key={category.id} value={category.id}>
@@ -255,7 +254,7 @@ function MenuItemsPage() {
 
             <label className="block">
               <span className="mb-2 block text-sm font-medium text-slate-700">Service filter</span>
-              <select className="w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none" name="service" onChange={handleFilterChange} value={filters.service}>
+              <select className="workspace-field w-full px-4 py-3 text-sm" name="service" onChange={handleFilterChange} value={filters.service}>
                 <option value="all">All service modes</option>
                 <option value="kitchen">Kitchen serve</option>
                 <option value="counter">Counter serve</option>
@@ -384,12 +383,12 @@ function MenuItemsPage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block">
                   <span className="mb-2 block text-sm font-medium text-slate-700">Name</span>
-                  <input className="w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none" name="name" onChange={handleChange} required value={form.name} />
+                  <input className="workspace-field w-full px-4 py-3 text-sm" name="name" onChange={handleChange} required value={form.name} />
                 </label>
 
                 <label className="block">
                   <span className="mb-2 block text-sm font-medium text-slate-700">Category</span>
-                  <select className="w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none" name="category" onChange={handleChange} required value={form.category}>
+                  <select className="workspace-field w-full px-4 py-3 text-sm" name="category" onChange={handleChange} required value={form.category}>
                     <option value="">Select category</option>
                     {categoryList.map((category) => (
                       <option key={category.id} value={category.id}>
@@ -402,7 +401,7 @@ function MenuItemsPage() {
 
               <label className="block">
                 <span className="mb-2 block text-sm font-medium text-slate-700">Service mode</span>
-                <select className="w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none" name="service_station" onChange={handleChange} value={form.service_station}>
+                <select className="workspace-field w-full px-4 py-3 text-sm" name="service_station" onChange={handleChange} value={form.service_station}>
                   <option value="kitchen">Kitchen serve</option>
                   <option value="counter">Counter serve</option>
                 </select>
@@ -410,7 +409,7 @@ function MenuItemsPage() {
 
               <label className="block">
                 <span className="mb-2 block text-sm font-medium text-slate-700">Description</span>
-                <textarea className="min-h-28 w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none" name="description" onChange={handleChange} value={form.description} />
+                <textarea className="workspace-field min-h-28 w-full px-4 py-3 text-sm" name="description" onChange={handleChange} value={form.description} />
               </label>
 
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -424,7 +423,7 @@ function MenuItemsPage() {
                   <label key={name} className="block">
                     <span className="mb-2 block text-sm font-medium text-slate-700">{label}</span>
                     <input
-                      className="w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none"
+                      className="workspace-field w-full px-4 py-3 text-sm"
                       min="0"
                       name={name}
                       onChange={handleChange}
@@ -439,7 +438,7 @@ function MenuItemsPage() {
 
               <label className="block">
                 <span className="mb-2 block text-sm font-medium text-slate-700">Image URL</span>
-                <input className="w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none" name="image" onChange={handleChange} value={form.image} />
+                <input className="workspace-field w-full px-4 py-3 text-sm" name="image" onChange={handleChange} value={form.image} />
               </label>
 
               <div className="grid gap-4 sm:grid-cols-2">

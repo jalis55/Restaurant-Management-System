@@ -10,7 +10,6 @@ function ReportsStaffPerformancePage() {
 
   return (
     <PageShell
-      eyebrow="Reports"
       title="Staff Performance"
       description="Measure service output across the team and identify where coaching or support matters most."
       stats={[

@@ -139,7 +139,6 @@ function SettingsStaffAccountsPage({ user }) {
 
   return (
     <PageShell
-      eyebrow="Settings"
       title="Staff Accounts"
       description="Create and manage staff access, roles, and account setup for restaurant operations."
       stats={[
@@ -256,7 +255,7 @@ function SettingsStaffAccountsPage({ user }) {
                   <label key={name} className="block">
                     <span className="mb-2 block text-sm font-medium text-slate-700">{label}</span>
                     <input
-                      className="w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none"
+                      className="workspace-field w-full px-4 py-3 text-sm"
                       name={name}
                       onChange={handleChange}
                       required={name !== "phone" && (!editingUserId || name !== "password")}
@@ -270,7 +269,7 @@ function SettingsStaffAccountsPage({ user }) {
               <div className="grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
                 <label className="block">
                   <span className="mb-2 block text-sm font-medium text-slate-700">Role</span>
-                  <select className="w-full rounded-2xl border border-black/8 bg-white px-4 py-3 text-sm outline-none" name="role" onChange={handleChange} value={form.role}>
+                  <select className="workspace-field w-full px-4 py-3 text-sm" name="role" onChange={handleChange} value={form.role}>
                     {(isManager ? ["waiter", "kitchen"] : ["admin", "manager", "waiter", "kitchen"]).map((roleOption) => (
                       <option key={roleOption} value={roleOption}>
                         {roleOption}

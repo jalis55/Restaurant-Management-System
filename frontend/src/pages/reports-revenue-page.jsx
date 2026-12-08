@@ -125,7 +125,6 @@ function ReportsRevenuePage() {
 
   return (
     <PageShell
-      eyebrow="Reports"
       title="Revenue Report"
       description="Track billed revenue with clearer charts, day-by-day movement, and quick insight into your strongest sales periods."
       stats={[

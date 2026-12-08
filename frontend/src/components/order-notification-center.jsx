@@ -263,9 +263,10 @@ function OrderNotificationCenter() {
   }, [notifications]);
 
   useEffect(() => {
+    const timeoutIds = timeoutIdsRef.current;
     return () => {
-      timeoutIdsRef.current.forEach((timeoutId) => window.clearTimeout(timeoutId));
-      timeoutIdsRef.current.clear();
+      timeoutIds.forEach((timeoutId) => window.clearTimeout(timeoutId));
+      timeoutIds.clear();
       if (audioContextRef.current && typeof audioContextRef.current.close === "function") {
         audioContextRef.current.close().catch(() => {});
       }

@@ -8,12 +8,12 @@ class ResizeObserverMock {
   disconnect() {}
 }
 
-if (!global.ResizeObserver) {
-  global.ResizeObserver = ResizeObserverMock;
+if (!globalThis.ResizeObserver) {
+  globalThis.ResizeObserver = ResizeObserverMock;
 }
 
-if (!global.matchMedia) {
-  global.matchMedia = (query) => ({
+if (!globalThis.matchMedia) {
+  globalThis.matchMedia = (query) => ({
     matches: false,
     media: query,
     onchange: null,

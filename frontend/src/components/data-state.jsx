@@ -1,7 +1,7 @@
 function DataState({ isLoading, error, empty, children, loadingLabel = "Loading data..." }) {
   if (isLoading) {
     return (
-      <div className="rounded-[28px] border border-black/6 bg-white p-8 text-sm text-slate-500 shadow-[0_10px_40px_rgba(15,23,42,0.05)]">
+      <div className="workspace-panel p-6 text-sm text-muted-foreground" role="status">
         {loadingLabel}
       </div>
     );
@@ -9,7 +9,7 @@ function DataState({ isLoading, error, empty, children, loadingLabel = "Loading 
 
   if (error) {
     return (
-      <div className="rounded-[28px] border border-red-200 bg-red-50 p-8 text-sm text-red-700 shadow-[0_10px_40px_rgba(15,23,42,0.05)]">
+      <div className="rounded-2xl border border-red-200 bg-red-50 p-6 text-sm text-red-700" role="alert">
         {error}
       </div>
     );
@@ -17,7 +17,7 @@ function DataState({ isLoading, error, empty, children, loadingLabel = "Loading 
 
   if (empty) {
     return (
-      <div className="rounded-[28px] border border-black/6 bg-white p-8 text-sm text-slate-500 shadow-[0_10px_40px_rgba(15,23,42,0.05)]">
+      <div className="workspace-panel p-6 text-sm text-muted-foreground">
         Nothing to show yet.
       </div>
     );

@@ -30,7 +30,6 @@ const highlights = [
 function DashboardPage() {
   return (
     <PageShell
-      eyebrow="Workspace"
       title="Dashboard"
       description="A simple welcome view for the dashboard home route."
       actions={

@@ -41,7 +41,6 @@ function OperationsReservationsPage() {
 
   return (
     <PageShell
-      eyebrow="Operations"
       title="Reservations"
       description="Review bookings, guest pacing, and upcoming table demand before service gets busy."
       stats={[

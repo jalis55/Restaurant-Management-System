@@ -782,7 +782,6 @@ function getStats(route, user) {
 function RoleSectionPage({ route, user }) {
   return (
     <PageShell
-      eyebrow={route.eyebrow}
       title={route.title}
       description={route.description}
       actions={

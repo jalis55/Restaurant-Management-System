@@ -86,7 +86,6 @@ function StaffKitchenDisplayPage() {
 
   return (
     <PageShell
-      eyebrow="Staff Panel"
       title="Kitchen Display"
       description="Focus on newly placed orders, what needs confirmation, what is being prepared, and what is ready for handoff."
       stats={[
